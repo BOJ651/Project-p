@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Idle Arena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-particles"></div>
+
+    <div id="login-screen" class="screen-active">
+        <div class="login-card">
+            <h1 class="neon-text">NEON ARENA</h1>
+            <p>Войди в систему, боец</p>
+            <input type="text" id="username" placeholder="Имя пользователя" maxlength="12">
+            <button class="btn-neon" onclick="startGame()">НАЧАТЬ БИТВУ</button>
+        </div>
+    </div>
+
+    <div id="game-ui" class="hidden">
+        
+        <header>
+            <div class="player-info">
+                <span id="player-name">Hero</span>
+                <div class="level-badge">LVL <span id="level-display">1</span></div>
+            </div>
+            <div class="currency-box">
+                <span class="gold-icon">💎</span> <span id="gold-display">0</span>
+            </div>
+        </header>
+
+        <main class="game-layout">
+            
+            <section class="arena-section">
+                <div class="enemy-container">
+                    <div class="enemy-avatar" id="enemy-box" onclick="playerAttack(event)">
+                        <span id="enemy-emoji">👾</span>
+                        <!-- Контейнер для всплывающего урона -->
+                        <div id="damage-container"></div>
+                    </div>
+                    
+                    <div class="hp-wrapper">
+                        <div class="hp-label">HP BOSSA</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill hp-fill" id="enemy-hp-bar"></div>
+                        </div>
+                        <div class="hp-text"><span id="hp-current">10</span> / <span id="hp-max">10</span></div>
+                    </div>
+                </div>
+
+                <div id="notification-area"></div>
+            </section>
+
+            <section class="shop-section">
+                <h3><span class="icon">⚡</span> КИБЕР-УЛУЧШЕНИЯ</h3>
+                
+                <div class="stats-panel">
+                    <div class="stat-row">
+                        <span>Урон клика:</span>
+                        <span class="val" id="damage-display">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Авто-урон (DPS):</span>
+                        <span class="val" id="auto-damage-display">0</span>
+                    </div>
+                </div>
+
+                <div class="upgrades-list">
+                    <!-- Клик -->
+                    <div class="upgrade-card" id="card-click">
+                        <div class="card-info">
+                            <h4>Плазменный резак</h4>
+                            <p>+1 к силе клика</p>
+                        </div>
+                        <button class="btn-buy" onclick="buyClickUpgrade()">
+                            <span class="cost" id="cost-click">10</span> 💎
+                        </button>
+                    </div>
+
+                    <!-- Авто -->
+                    <div class="upgrade-card" id="card-auto">
+                        <div class="card-info">
+                            <h4>Турель Mark-I</h4>
+                            <p>+1 урон в секунду</p>
+                        </div>
+                        <button class="btn-buy" onclick="buyAutoUpgrade()">
+                            <span class="cost" id="cost-auto">50</span> 💎
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="leaderboard-section">
+            <h3>🏆 ТОП КИБЕР-ВОИНОВ</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Никнейм</th>
+                        <th>Уровень</th>
+                        <th>MVP Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+            </table>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
